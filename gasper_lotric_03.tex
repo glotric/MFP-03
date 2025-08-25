@@ -1,0 +1,504 @@
+\documentclass[a4paper, 12pt, slovene]{article}
+\usepackage[slovene]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=footnotesize}
+\usepackage{fullpage}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand*\Diff[1]{\mathop{}\!\mathrm{d^#1}}
+\newcommand*\difft{\mathop{}\!\ddot{ }}
+\usepackage{float}
+\usepackage{mathrsfs}
+
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\Bi}{\mathrm{Bi}}
+
+\renewcommand{\Re}{\mathop{\rm Re}\nolimits}
+\renewcommand{\Im}{\mathop{\rm Im}\nolimits}
+\newcommand{\Tr}{\mathop{\rm Tr}\nolimits}
+\newcommand{\diag}{\mathop{\rm diag}\nolimits}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ddd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\lag}{\mathcal{L}\!}
+\newcommand{\ham}{\mathcal{H}\!}
+\newcommand{\four}[1]{\mathcal{F}\!\left(#1\right)}
+\newcommand{\bigO}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\sh}{\mathop{\rm sinh}\nolimits}
+\newcommand{\ch}{\mathop{\rm cosh}\nolimits}
+\renewcommand{\th}{\mathop{\rm tanh}\nolimits}
+\newcommand{\erf}{\mathop{\rm erf}\nolimits}
+\newcommand{\erfc}{\mathop{\rm erfc}\nolimits}
+\newcommand{\sinc}{\mathop{\rm sinc}\nolimits}
+\newcommand{\rect}{\mathop{\rm rect}\nolimits}
+\newcommand{\ee}[1]{\cdot 10^{#1}}
+\newcommand{\inv}[1]{\left(#1\right)^{-1}}
+\newcommand{\invf}[1]{\frac{1}{#1}}
+\newcommand{\sqr}[1]{\left(#1\right)^2}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\thalf}{\tfrac{1}{2}}
+\newcommand{\pd}{\partial}
+\newcommand{\Dd}[3][{}]{\frac{\ddd^{#1} #2}{\ddd #3^{#1}}}
+\newcommand{\Pd}[3][{}]{\frac{\pd^{#1} #2}{\pd #3^{#1}}}
+\newcommand{\avg}[1]{\left\langle#1\right\rangle}
+\newcommand{\norm}[1]{\left\Vert #1 \right\Vert}
+\newcommand{\braket}[2]{\left\langle #1 \vert#2 \right\rangle}
+\newcommand{\obraket}[3]{\left\langle #1 \vert #2 \vert #3 \right \rangle}
+\newcommand{\hex}[1]{\texttt{0x#1}}
+
+\renewcommand{\iint}{\mathop{\int\mkern-13mu\int}}
+\renewcommand{\iiint}{\mathop{\int\mkern-13mu\int\mkern-13mu\int}}
+\newcommand{\oiint}{\mathop{{\int\mkern-15mu\int}\mkern-21mu\raisebox{0.3ex}{$\bigcirc$}}}
+
+\newcommand{\wunderbrace}[2]{\vphantom{#1}\smash{\underbrace{#1}_{#2}}}
+
+\renewcommand{\vec}[1]{\overset{\smash{\hbox{\raise -0.42ex\hbox{$\scriptscriptstyle\rightharpoonup$}}}}{#1}}
+\newcommand{\bec}[1]{\mathbf{#1}}
+
+
+
+
+\begin{document}
+
+\begin{titlepage}
+\title{\textsc{Lastne vrednosti in lastni vektorji} \\[1ex] \large Tretja naloga pri predmetu Matematično-fizikalni praktikum}
+\author{Gašper Lotrič, 28191019}
+\date{28. oktober 2021}
+
+\maketitle
+\end{titlepage}
+
+\tableofcontents
+\pagebreak
+
+
+\section{Uvod}
+Enodimenzionalni linearni harmonski oscilator (delec mase $m$
+s kinetično energijo $T(p)=p^2/2m$ v kvadratičnem potencialu
+$V(q)=m\omega^2 q^2/2$) opišemo z brezdimenzijsko Hamiltonovo funkcijo
+\begin{equation*}
+  H_0 = {1\over 2} \left( p^2 + q^2 \right) \>,
+\end{equation*}
+tako da energijo merimo v enotah $\hbar\omega$, gibalne količine
+v enotah $(\hbar m\omega)^{1/2}$ in dolžine v enotah $(\hbar/m\omega)^{1/2}$.
+Lastna stanja $|n\rangle$ nemotenega Hamiltonovega operatorja $H_0$
+poznamo iz osnovnega tečaja kvantne mehanike [Strnad III]:
+v koordinatni reprezentaciji so lastne valovne funkcije
+\begin{equation*}
+  |n\rangle = (2^n n! \sqrt{\pi})^{-1/2} \mathrm{e}^{-q^2/2}\,  {\cal H}_n (q)\>,
+\end{equation*}
+kjer so ${\cal H}_n$ Hermitovi polinomi.
+Lastne funkcije zadoščajo stacionarni Schr\"odingerjevi enačbi
+\begin{equation*}
+H_0 | n^0 \rangle = E_n^0 | n^0 \rangle
+\end{equation*}
+z nedegeneriranimi lastnimi energijami $E_n^0 = n + 1/2$
+za $n=0,1,2,\ldots~$.  Matrika $\langle i | H_0 | j\rangle$
+z $i,j=0,1,2,\ldots,N-1$ je očitno diagonalna, z vrednostmi
+$\delta_{ij}(i + 1/2)$ po diagonali.  Nemoteni Hamiltonki
+dodamo anharmonski člen
+\begin{equation*}
+H = H_0 + \lambda q^4 \>.
+\end{equation*}
+Kako se zaradi te motnje spremenijo lastne energije?
+Iščemo torej matrične elemente $\langle i | H | j\rangle$
+{\sl motenega\/} Hamiltonovega operatorja v bazi {\sl nemotenih\/}
+valovnih funkcij $| n^0\rangle$, kar vemo iz perturbacijske
+teorije v najnižjem redu.  Pri računu si pomagamo
+s pričakovano vrednostjo prehodnega matričnega
+elementa za posplošeno koordinato
+$$
+q_{ij} = \langle i | q | j \rangle
+       = {1\over 2} \sqrt{i+j+1}\,\, \delta_{|i-j|,1} \>,
+$$
+ki, mimogrede, uteleša izbirno pravilo za električni dipolni
+prehod med nivoji harmonskega oscilatorja.  V praktičnem računu
+moramo seveda matriki $q_{ij}$ in $\langle i | H | j\rangle$
+omejiti na neko končno razsežnost $N$.
+
+
+
+\section{Naloga}
+Z diagonalizacijo poišči nekaj najnižjih lastnih
+vrednosti in lastnih valovnih funkcij za moteno Hamiltonko
+$H = H_0 + \lambda q^4$
+ob vrednostih parametra $0\le\lambda\le 1$.  Rešujemo torej
+matrični problem lastnih vrednosti
+\begin{equation*}
+  H | n \rangle = E_n | n \rangle \>.
+\end{equation*}
+Nove (popravljene) valovne funkcije $| n\rangle$ so seveda
+linearna kombinacija starih (nemotenih) valovnih funkcij $| n^0\rangle$.
+Matrike velikosti do $N=3$ ali $N=4$ lahko za silo diagonaliziramo peš;
+za diagonalizacijo pri večjih $N$ uporabi enega ali več numeričnih postopkov,
+na primer rutine {\tt tred2} in {\tt tqli}
+iz zbirke Numerical Recipes ali iz kakega drugega vira (npr Python). Vsaj enega izmed
+postopkov izvedi 'ročno' (sprogramiraj, uporabi izvorno kodo).  Preveri,
+da v limiti $\lambda\to 0$ velja $E_n\to E_n^0$
+(če ne velja, je verjetno nekaj narobe s programom).
+Razišči, kako so rezultati odvisni od razsežnosti $N$ matrik
+$H_0$ oziroma $q^4$.  Kakšna je konvergenca lastnih vrednosti
+pri velikih $N$?\par\vspace{5mm}
+
+
+Namesto da računamo matrične elemente
+$q_{ij}=\langle i | q | j \rangle$ in perturbacijsko matriko
+razumemo kot $[ q_{ij} ]^4$, bi lahko računali tudi matrične
+elemente kvadrata koordinate
+\begin{equation*}
+q^{(2)}_{ij} = \langle i | q^2 | j \rangle
+\end{equation*}
+in motnjo razumeli kot kvadrat ustrezne matrike,
+\begin{equation*}
+\lambda q^4 \to \lambda \left[ \, q^{(2)}_{ij} \,\right]^2 \>,
+\end{equation*}
+ali pa bi računali matrične elemente četrte potence koordinate
+\begin{equation*}
+q^{(4)}_{ij} = \langle i | q^4 | j \rangle
+\end{equation*}
+in kar to matriko razumeli kot motnjo,
+\begin{equation*}
+\lambda q^4 \to \lambda \left[ \, q^{(4)}_{ij} \,\right] \>.
+\end{equation*}
+Kakšne so razlike med naštetimi tremi načini izračuna
+lastnih vrednosti in funkcij?  Pri računu poleg enačbe za $\langle i | q | j \rangle$ uporabi še enačbi
+\begin{equation*}
+\langle i|q^2|j\rangle
+  = {1\over 2} \biggl[
+    {\sqrt{j(j-1)}} \, \delta_{i,j-2}
+  + {(2j+1)} \, \delta_{i,j}
+  + {\sqrt{(j+1)(j+2)}} \, \delta_{i,j+2} \biggr]
+\end{equation*}
+ter
+\begin{eqnarray*}
+\langle i|q^4|j\rangle
+  = {1\over 2^4}\sqrt{2^i \, i!\over 2^{j} \, j! } \, \biggl[ \,
+  &\,& \delta_{i,j+4} + 4\left(2j+3\right) \delta_{i,j+2}
+                      + 12 \left(2j^2+2j+1\right) \, \delta_{i,j} \\[3pt]
+  &+& 16j \left(2j^2-3j+1\right) \, \delta_{i,j-2}
+     + 16j\left(j^3-6j^2+11j-6\right) \, \delta_{i,j-4} \biggr] \>,
+\end{eqnarray*}
+ki ju ni težko izpeljati iz rekurzijskih zvez za Hermitove
+polinome.
+
+
+\subsection{Dodatna naloga}
+Poišči še nekaj najnižjih lastnih energij
+in lastnih funkcij za problem v potencialu z dvema minimumoma
+\begin{equation*}
+H = {p^2\over 2} - 2q^2 + {q^4\over 10} \>.
+\end{equation*}
+
+
+
+\section{Moteni Hamiltonov operator}
+Za izračun matrike motenj hamiltonovega operatorja $q^4$ sem se poslužil vseh treh metod opisanih v uvodu. Časovno je vsekakor najbolj zahtevna metoda potenciranja matrike na četrto. Primerjal sem lastne vrednosti dobljenih matrik. V tem delu naloge se še nisem ubadal z metodami iskanja lastnih vrednosti in sem zato uporabil kar vgrajeno funkcijo. Za velikost matrike sem vzel $N=20$, za lambda pa $\lambda=0.25$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{grafi/qji-20-values.png}
+\caption{Lastne vrednosti matrike $H = H_0 +\lambda q$, za različne metode izračuna motnje $q$.}
+\label{fig-qji-20}
+\end{figure}
+Za prvih deset lastnih vrednosti so vse metode povzročile skoraj enako motnjo. Razlike s epojavijo v drugi polovici grafa, kjer je graf potenciranja $\langle i|q|j\rangle$ na četrto opazno bolj stopničast od ostalih dveh. Krivulja kvadriranja $\langle i|q^2|j\rangle$ je najbolj gladka. \par\vspace{5mm}
+
+Te lastne vrednosti bi med seboj primerjal, zato potrebujem neko referenco. Lastnih vrednosti nemotene hamiltonke ne pridejo v poštev, saj se grafa skoraj ne bi razlikovala. Odločil sem se, da pogledam absolutno in relativno napako vsake lastne vrednosti od povprečja vseh treh metod.
+
+\begin{figure}[H]
+\centering
+
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/qji-20-abs.png}
+	\caption{Absolutno odstopanje lastnih vrednosti od povprečja.}
+	\label{fig-qji-abs}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/qji-20-rel.png}
+	\caption{Relativno odstopanje lastnih vrednosti od povprečja.}
+	\label{fig-qji-rel}
+\end{subfigure}
+
+\caption{Napake lastnih vrednosti matrike $H = H_0 +\lambda q$, za različne metode izračuna motnje $q$.}
+\label{fig-q-err}
+\end{figure}
+
+Zdaj je razvidno, da od povprečja najbolj odstopa oblika $\langle i|q|j\rangle^4$, najmanj pa $\langle i|q^2|j\rangle^2$. Zato sem se odločil, da bom v nadaljevanju naloge uporabljal metodo $\langle i|q|j\rangle$ (oranžne krivulje na sliki \ref{fig-qji-20} in sliki \ref{fig-q-err}).
+
+
+
+\section{Metode računanja lastnih vrednosti}
+Za iskanje lastnih vektorjev in lastnih vrednosti matrik obstaja več različnih numeričnih metod. V programskem jeziku \texttt{Python} bom implementiral Jacobijevo iteracijo in QR iteracijo na dva načina. Primerjal jih bom z vgrajeno founkcijo za iskanje lastnih vrednosti \texttt{numpy.linalg.eig()}.
+
+
+\subsection{Jacobijeva iteracija}
+Z množenjem z Jacobijevimi rotacijami z leve in desne poskušamo matriko spremeniti v diagonalno. Če želimo uničiti izvendiagonalni element $(p, q)$ v $A$, poiščemo tako Givensovo rotacijo, da bo
+\begin{gather}
+R^T
+\begin{bmatrix} a_{pp} & a_{qp} \\ a_{pq} & q_{qq} \end{bmatrix}
+R
+=
+\begin{bmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{bmatrix} ; \qquad
+R = \begin{bmatrix} C & -S \\ S & C \end{bmatrix}
+\end{gather}
+kjer sta $c = \sqrt{\frac{1}{1+t^2}}$, $s=ct$ in definiramo $t = \frac{\mathrm{sign}(\tau)}{|\tau| + \sqrt{1+\tau^2}}$ in $\tau = \frac{a_{pp}-a_{qq}}{2a_{pq}}$
+
+
+\subsection{QR iteracija}
+Osnovni postopek za QR iteracijo je enostaven
+\begin{enumerate}[nosep]
+\item $A_0 = A$
+\item $A_k = Q_kR_k$ (QR razcep)
+\item $A_{k+1} = R_kQ_k$
+\end{enumerate}
+To sem implementiral na dva načina; s Householderjevimi zrcaljenji in z Givensovimi rotacijami.
+
+
+\subsection{Primerjava}
+Metode sem primerjal na matrikah velikosti 20. Najprej sem si na hitro pogledal časovno zahtevnost algoritmov. Iz tabele \ref{tab-hitrosti} je razvidno, da Jacobijeva iteracija kmalu ni več uporabna, Householderjeva pa se tudi dokaj hitro upočasnjuje. Z naskokom najboljšo časovno odvisnost od mojih funkcij ima QR iteracija z Givensovimi rotacijami, seveda pa tudi ta ni kos vgrajeni metodi za iskanje lastnih funkcij.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$N$ & 20 & 40 & 100 & 300 \\
+\hline
+Jacobi	&	0.298	&	26.0	&	/	&	/	\\
+Householder	&0.098	&	0.629	&	23.3	&	/	\\
+Givens	&	0.142	&	0.537	&	3.85	&	75.8	\\
+np.linalg.eig()	&0.001	&	0.001	&	0.005	&	0.128	\\
+\hline
+\end{tabular}
+\caption{Primerjava hitrosti algoritmov za različno velike matrike. V tabeli so časi v sekundah}
+\label{tab-hitrosti}
+\end{table}
+
+Primerjal sem še natančnost metod. Na slikah \ref{fig-eigmet-sml} in \ref{fig-eigmet-big} vidimo, da so vse metode vrnile približno enake lastne vrednosti. Ko pa sem pogledal absolutne in relativne napake od lastnih vrednosti vgrajene metode, pa sem opazil, da so odstopanja Jacobijeve in Householderjeve iteracije pri majhnih lastnih vrednostih bistveno večja kot za Givensovo metodo (slika \ref{fig-eigmet-err}).
+
+\begin{figure}[H]
+\centering
+
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/methods-20-val.png}
+	\caption{Lastne vrednosti pri manjših matrikah.}
+	\label{fig-eigmet-sml}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/methods-100-val.png}
+	\caption{Lastne vrednosti pri večjih matrikah.}
+	\label{fig-eigmet-big}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/methods-100-val-logsc.png}
+	\caption{Lastne vrednosti pri večjih matrikah v logaritemski skali.}
+	\label{fig-eigmet-log}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/methods-300-val-logsc.png}
+	\caption{Lastne vrednosti pri večjih matrikah v logaritemski skali.}
+	\label{fig-eigmet-300}
+\end{subfigure}
+
+\caption{lastne vrednosti matrike $H = H_0 +\lambda q$, za različne metode.}
+\label{fig-eigmet}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/methods-20-abs.png}
+	\caption{Absolutno odstopanje lastnih vrednosti od povprečja.}
+	\label{fig-eigmet-abs}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/methods-20-rel.png}
+	\caption{Relativno odstopanje lastnih vrednosti od povprečja.}
+	\label{fig-eigmet-rel}
+\end{subfigure}
+
+\caption{Napake lastnih vrednosti matrike $H = H_0 +\lambda q$, za različne metode.}
+\label{fig-eigmet-err}
+\end{figure}
+
+Na podlagi napak in hitrosti je jasno, da je najboljša metoda QR iteracija z Givensovimi rotacijami. V nadaljevanju naloge pa bom posegel kar po numpyevi vgrajeni metodi.
+
+
+
+\section{Lastne funkcije}
+Lastne funkcije harmoničnega oscilatorja z motnjo $H = H_0\lambda q$ so sestavljene iz lastnih funkcij nemotenega oscilatorja. Torej lastni vektorji matrike motene funkcije povejo, kako sklopiti originalne valovne funkcije, da dobimo nove lastne. Seštevanje funkcij sestavljenih iz hermitskih polinomov si je težko predstavljati, branje lstnih vektorjev iz matrike pa tudi ni ugodno. Na sliki \ref{fig-color} so matrike lastnih vektrojev za ralične matrike $H$ v barvni skali.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-100-0.png}
+	\caption{lastni vektorji matrike velikosti $N = 100$ in z motnjo $\lambda=0$. V bistvu lastni vektorji $H_0$.}
+	\label{fig-col-0}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-100-0.001.png}
+	\caption{lastni vektorji matrike velikosti $N = 100$ in z motnjo $\lambda=0.001$.}
+	\label{fig-col-0001}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-100-0.01.png}
+	\caption{lastni vektorji matrike velikosti $N = 100$ in z motnjo $\lambda=0.01$.}
+	\label{fig-col-001}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-100-0.1.png}
+	\caption{lastni vektorji matrike velikosti $N = 100$ in z motnjo $\lambda=0.1$.}
+	\label{fig-col-01}
+\end{subfigure}
+\caption{Lastni vektorji matrik $H = H_0 +\lambda q$ v barvni skali. Vse matrike so enako velike, spreminja pa se $\lambda$.}
+\label{fig-color}
+\end{figure}
+
+Lepo je vidno, da so pri manjših $\lambda$ lastni vektorji enostavnejši. V primeru $\lambda=0$ so seveda kar kartezična ortonormirana baza, potem pa z višanjem $\lambda$ zajemajo vedno več bližnjih lastnih vrednosti (funkcij). Za prvih nekaj lastnih vrednosti vektorji ostajajo relativno enostavni, medtem ko pri vrednostih bližje velikosti matrike postajajo čedalje bolj kompleksni. Na sliki \ref{fig-col} sem prikazal še nekaj drugih matrik lastnih vektorjev.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-10-0.png}
+	\caption{lastni vektorji matrike velikosti $N = 10$ in z motnjo $\lambda=0$. V bistvu lastni vektorji $H_0$.}
+	\label{fig-col-10}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-10-0.1.png}
+	\caption{lastni vektorji matrike velikosti $N = 10$ in z motnjo $\lambda=0.1$.}
+	\label{fig-col-101}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-10-1.png}
+	\caption{lastni vektorji matrike velikosti $N = 10$ in z motnjo $\lambda=1$.}
+	\label{fig-col-1010}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/color-20-0.25.png}
+	\caption{lastni vektorji matrike velikosti $N = 20$ in z motnjo $\lambda=0.25$.}
+	\label{fig-col-20}
+\end{subfigure}
+\caption{Lastni vektorji matrik $H = H_0 +\lambda q$ v barvni skali. Vse matrike so enako velike, spreminja pa se $\lambda$.}
+\label{fig-col}
+\end{figure}
+
+
+
+\section{Razsežnost problema}
+Ker v numeriki vedno delamo s končnimi dimenzijami, moramo neskončen Hilbertov prostor skrčiti na velikost neke matrike. Primerjal bom lastne vrednosti izračunane pri različno velikih matrikah. Za referenco bom vzel matriko velikosti $1000\times1000$, ki je bistveno večja.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/size-abs.png}
+	\caption{Absolutne napake lastnih vrednosti matrik od tistih iz matrike $1000\times1000$.}
+	\label{fig-size-abs}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/size-abs-logsc.png}
+	\caption{Absolutne napake lastnih vrednosti matrik od tistih iz matrike $1000\times1000$ v logaritemski skali.}
+	\label{fig-size-abslog}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/size-rel.png}
+	\caption{Relativne napake lastnih vrednosti matrik od tistih iz matrike $1000\times1000$.}
+	\label{fig-size-rel}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/size-rel-logsc.png}
+	\caption{relativne napake lastnih vrednosti matrik od tistih iz matrike $1000\times1000$ v logaritemski skali.}
+	\label{fig-size-rellog}
+\end{subfigure}
+\caption{Napake lstnih vrednosti različno vlikih matrik.}
+\label{fig-size}
+\end{figure}
+
+Zdaj vidimo, da je matrika $1000\times1000$ sprejemljiva raferenca (razen za $200\times200$), saj so absolutne in relativne napake na malo več kot prvi desetini definicijskega območja majhne. Ko se bližamo koncu matrike, napake podivjajo. Na sliki \ref{fig-size-abslog} pa lahko vidimo kako natančne so vrednosti na prvih približno $15\%$. \par\vspace{5mm}
+
+Preveril sem še obnašanje napak pri uporabi QR razcepa z Givensovimi rotacijami. Presenečen sem bil, ker je bilo obnašanje zelo podobno kot prej (slika \ref{fig-size-giv}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/size-giv-abslog.png}
+	\caption{Absolutne napake Givensove metode iskanja lastnih vrednosti matrik od tistih iz matrike $1000\times1000$. v logaritemski skali}
+	\label{fig-size-absloggiv}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/size-giv-rel.png}
+	\caption{relativne napake Givensove metode iskanja lastnih vrednosti matrik od tistih iz matrike $1000\times1000$ v logaritemski skali.}
+	\label{fig-size-relgiv}
+\end{subfigure}
+\caption{Napake lstnih vrednosti različno vlikih matrik Givensova metoda.}
+\label{fig-size-giv}
+\end{figure}
+
+
+
+\section{Odvisnost od $\lambda$}
+V tem poglavju bom pogledal še vpliv $\lambda$ na prvih deset lastnih vrednosti. Zaradi natančnosti računanja pa bom opravljal z matriko $100\times100$.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/lambda-val.png}
+	\caption{Lastne vrednosti za različne $\lambda$.}
+	\label{fig-lamval}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/eig-lam.png}
+	\caption{Ovisnost $n$-te lastne vrednosti od $\lambda$.}
+	\label{fig-elam}
+\end{subfigure}
+\caption{Odvisnost lastnih vrednosti od parametra $\lambda$.}
+\label{fig-lam}
+\end{figure}
+
+
+
+
+\section{Zaključek}
+Za iračun lastnih funkcij pokvarjene Hamiltonke sem navsezadnje uporabil kar vgrajeno metodo \texttt{numpy.linalg.eig()}, poiskuil pa sem še z QR dekompozicijo z Givensovimi rotacijami. Za izračun motnje pa sem uporabil postopek $\langle i|q^2|j\rangle^2$. \par\vspace{5mm}
+
+Ugotovil sem, da sem za natančen izračun $n$ najmanjših lastnih vrednosti potreboval matriko en velikostni razred večjo. Po pričakovanjih, ob ničelni vrednosti parametra motnje, dobimo lastne vrednosti nemotene Hamiltonke, pri višanju $\lambda$ pa se viša potencial in s tem lastne vrednosti.
+
+Preveril sem, da sem z vsemi metodami iskanja lastnih vrednosti in vektorjev dobil enake rezultate. Zanimiva pa je razlika med zaporedji v katerih različne iteracije iščejo lastne vrednosti matrik.
+
+
+
+\end{document}
